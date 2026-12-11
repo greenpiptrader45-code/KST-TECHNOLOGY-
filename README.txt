@@ -1,39 +1,33 @@
-KST-TECHNOLOGY ONLINE STORE — STARTER BUILD
-============================================
+KST MARKETPLACE — WEBSITE PACKAGE
+=================================
 
 FILES
-- index.html: complete responsive single-page shop
-- assets/shop-hero-products.png: hero banner supplied for this store
+- index.html: the complete storefront.
+- products.js: the editable product catalogue.
+- assets/shop-hero-products.png: the homepage shopping banner.
 
-WHAT WORKS
-- Responsive layout for Android/mobile and desktop
-- Product category filters and search
-- Add to cart, quantity controls and remove from cart
-- Checkout/order enquiry form
-- WhatsApp order request containing cart items and customer details
+CURRENT FEATURES
+- Responsive design for Android/mobile and desktop.
+- Product categories, live search and sorting.
+- Product detail pop-up.
+- Shopping cart with quantity controls.
+- WhatsApp order-request checkout.
+- Contact links and product request link.
 
-IMPORTANT LIMITATIONS
-This is a free static-site starter for GitHub Pages/Cloudflare Pages.
-It is an order-enquiry store, not yet a full commerce backend:
-- Sample product cards are placeholders; replace them with real products.
-- Prices show "Price on request" because no verified stock or prices were supplied.
-- Checkout sends an order request to WhatsApp; it does not collect payments.
-- There is no shared admin dashboard, inventory database, automated payment, or live order tracking.
-- Cart is held in the current page session and is not synced across devices.
+IMPORTANT BEFORE PUBLISHING
+1. Open products.js and replace sample product names/descriptions with the real items you sell.
+2. Add confirmed prices. Use a number for price in Naira, or null to show "Contact for price".
+3. Add product photos to the assets folder and set image to e.g. "assets/iphone-15.jpg" on the matching product entry.
+4. Confirm the WhatsApp number in index.html. Current number is +234 704 872 4126.
+5. Confirm the contact email in index.html. Current email is kstsupport1@gmail.com.
 
-CONTACT DETAILS RETAINED FROM YOUR EXISTING SITE
-WhatsApp: +2347048724126
-Email: kstsupport1@gmail.com
+HOW TO ADD A PRODUCT
+Copy one object inside the array in products.js and change its id (use a new unique number), name, category, price, icon, description and optional image.
+Example:
+{id:13,name:"Bluetooth Speaker",category:"Audio",price:25000,tag:"New",icon:"🔊",description:"Portable Bluetooth speaker.",image:"assets/speaker.jpg"}
 
-PUBLISHING FROM ANDROID / GITHUB
-1. Download and extract kst-online-store.zip.
-2. Open your existing GitHub repository.
-3. Replace the repository's index.html with this new index.html.
-4. Upload the assets folder too. Keep the exact path assets/shop-hero-products.png.
-5. Remove the old pages if you want them gone completely: about.html, community.html,
-   dashboard.html, education.html, resources.html, services.html, contact.html,
-   and any old shop.html or sourcing.html files.
-6. Commit the changes and wait for GitHub Pages to redeploy.
+FREE HOSTING
+Upload the contents of this folder to your GitHub Pages repository. Keep index.html, products.js and the assets folder together in the repository root. GitHub Pages can host this static site for free.
 
-Before accepting real orders, add actual product names/photos and confirm prices,
-stock and delivery terms with KST.
+ORDER / PAYMENT LIMITATION
+The current checkout sends an order request to WhatsApp. It does NOT collect card payments, verify bank transfers, calculate shipping automatically, manage stock across customers, or provide an admin dashboard. Those features need a secure backend or commerce/payment service. Do not treat a WhatsApp order request as a confirmed paid order.
