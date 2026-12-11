@@ -1,33 +1,23 @@
-KST MARKETPLACE — WEBSITE PACKAGE
-=================================
+KST MARKETPLACE — WEBSITE STAGE 1
+================================
 
 FILES
-- index.html: the complete storefront.
-- products.js: the editable product catalogue.
-- assets/shop-hero-products.png: the homepage shopping banner.
+- index.html: complete responsive marketplace homepage
+- assets/marketplace-hero.png: cropped shopping hero image
 
-CURRENT FEATURES
-- Responsive design for Android/mobile and desktop.
-- Product categories, live search and sorting.
-- Product detail pop-up.
-- Shopping cart with quantity controls.
-- WhatsApp order-request checkout.
-- Contact links and product request link.
+PUBLISHING ON GITHUB PAGES
+1. Download and extract KST-MARKETPLACE-WEBSITE.zip.
+2. Open your existing GitHub repository in a browser.
+3. Replace the existing index.html with this index.html.
+4. Upload the assets folder too. It must sit beside index.html.
+5. Commit the changes and wait for GitHub Pages to publish.
 
-IMPORTANT BEFORE PUBLISHING
-1. Open products.js and replace sample product names/descriptions with the real items you sell.
-2. Add confirmed prices. Use a number for price in Naira, or null to show "Contact for price".
-3. Add product photos to the assets folder and set image to e.g. "assets/iphone-15.jpg" on the matching product entry.
-4. Confirm the WhatsApp number in index.html. Current number is +234 704 872 4126.
-5. Confirm the contact email in index.html. Current email is kstsupport1@gmail.com.
+IMPORTANT BUSINESS NOTES
+- This is a free static website suitable for GitHub Pages.
+- The site currently supports product/category enquiries through WhatsApp.
+- No payment gateway, order database, live stock system, customer accounts, or admin dashboard is connected.
+- Do not advertise stock, prices, delivery promises, payment security, or returns until KST has confirmed its real business policies.
+- WhatsApp contact currently set to +2347048724126; email set to kstsupport1@gmail.com. Edit these in index.html if they change.
 
-HOW TO ADD A PRODUCT
-Copy one object inside the array in products.js and change its id (use a new unique number), name, category, price, icon, description and optional image.
-Example:
-{id:13,name:"Bluetooth Speaker",category:"Audio",price:25000,tag:"New",icon:"🔊",description:"Portable Bluetooth speaker.",image:"assets/speaker.jpg"}
-
-FREE HOSTING
-Upload the contents of this folder to your GitHub Pages repository. Keep index.html, products.js and the assets folder together in the repository root. GitHub Pages can host this static site for free.
-
-ORDER / PAYMENT LIMITATION
-The current checkout sends an order request to WhatsApp. It does NOT collect card payments, verify bank transfers, calculate shipping automatically, manage stock across customers, or provide an admin dashboard. Those features need a secure backend or commerce/payment service. Do not treat a WhatsApp order request as a confirmed paid order.
+NEXT DEVELOPMENT STAGE
+To publish actual items, create a verified product catalogue with product name, category, photo, price (or enquiry-only), and availability. Then the catalogue can be connected to the product grid and cart. For a real online payment and order-management system, a backend/payment provider will be needed; GitHub Pages alone cannot provide that securely.
