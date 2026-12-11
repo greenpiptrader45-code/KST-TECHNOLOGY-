@@ -1,326 +1,147 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>KST TECHNOLOGY | Technology Products, E-commerce & Digital Solutions</title>
-<meta content="KST TECHNOLOGY offers technology products, product sourcing, digital solutions and technical support." name="description"/>
-<meta content="#0b66f0" name="theme-color"/>
-<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3l25 9v20c0 14-10.5 24.5-25 29C17.5 56.5 7 46 7 32V12z' fill='%230b66f0'/%3E%3Cpath d='M26 24v16M26 32l11-8.5M29.5 31.5L38 40' stroke='%23fff' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" rel="icon"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b66f0">
+<meta name="description" content="Shop phones, laptops, electronics and accessories at KST-TECHNOLOGY.">
+<title>KST-TECHNOLOGY | Online Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0a2a66;--blue:#0b66f0;--sky:#e8f2ff;--ink:#23334f;--muted:#5d6d89;--green:#16a34a;--line:#dce8f8}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-button{font:inherit;cursor:pointer}
-.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-a:focus-visible,button:focus-visible{outline:3px solid #7fb2ff;outline-offset:3px}
-.wrap{max-width:1180px;margin:0 auto;padding-left:20px;padding-right:20px}
-.top{background:linear-gradient(90deg,#f5fafd 35%,#d7eefc 100%)}
-
-/* header */
-#hdr{position:relative;z-index:10}
-.bar{display:flex;align-items:center;gap:12px;padding-top:16px;padding-bottom:16px}
-.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
-.logo{width:150px;height:62px;flex:none}
-.brand b{display:none}
-.brand small{display:none}
-nav{display:none;position:absolute;left:20px;right:20px;top:100%;flex-direction:column;padding:8px;border-radius:16px;background:#fff;box-shadow:0 16px 40px rgba(10,42,102,.18)}
-#hdr.open nav{display:flex}
-nav a{padding:12px 14px;border-radius:10px;font-weight:600;color:var(--navy)}
-nav a.on{background:var(--sky);color:var(--blue)}
-.burger{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--navy)}
-.burger .i{width:22px;height:22px}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border:1.5px solid var(--blue);border-radius:999px;background:#fff;color:var(--blue);font-weight:700;font-size:.9rem;transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(11,102,240,.2)}
-.btn.solid{background:var(--blue);color:#fff}
-.btn.wa{border-color:var(--green);background:var(--green);color:#fff}
-.btn.sm{display:none;padding:10px 18px;font-size:.84rem}
-
-/* hero */
-.hero{display:grid;gap:12px;padding-top:24px}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--blue);font-weight:600;font-size:.78rem}
-h1{margin:18px 0 16px;color:var(--navy);font-size:clamp(2.3rem,10.5vw,4.4rem);line-height:1.05;font-weight:800;letter-spacing:-.025em}
-h1 em{display:block;font-style:normal;color:var(--blue)}
-.lead{max-width:31em;font-size:1.05rem}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 20px;scroll-margin-top:20px}
-.cta .btn{flex:1 1 auto}
-.cta .wa{flex-basis:100%}
-.assure{display:flex;align-items:center;gap:8px;color:var(--navy);font-size:.88rem;font-weight:500}
-.assure .i{color:var(--blue)}
-
-/* hero visual */
-.visual{align-self:end;margin-top:8px}
-.photo{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 95%,transparent)}
-
-/* services strip */
-#services{padding-top:0;padding-bottom:48px}
-.strip{display:grid;padding:6px;border-radius:22px;background:#fff;box-shadow:0 18px 50px rgba(10,42,102,.12)}
-.svc{display:flex;align-items:flex-start;gap:14px;padding:18px}
-.svc+.svc{border-top:1px solid var(--line)}
-.ico{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:var(--sky);color:var(--blue)}
-.ico .i{width:22px;height:22px}
-.svc h3{margin-bottom:2px;color:var(--navy);font-size:.95rem;font-weight:700;line-height:1.3}
-.svc p{color:var(--muted);font-size:.82rem;line-height:1.45}
-
-@media(min-width:560px){
-  .btn.sm{display:inline-flex}
-  .cta .btn,.cta .wa{flex:none}
-  .strip{grid-template-columns:1fr 1fr}
-  .svc+.svc{border:0}
-  .svc:nth-child(n+3){border-top:1px solid var(--line)}
-}
-@media(min-width:900px){
-  .bar{justify-content:space-between;padding-top:14px;padding-bottom:14px}
-  .brand{margin-right:0}
-  .logo{width:clamp(135px,16vw,180px);height:auto;aspect-ratio:220/90}
-  nav{display:flex;position:static;flex-direction:row;gap:clamp(18px,2.4vw,32px);padding:0;border-radius:0;background:none;box-shadow:none}
-  nav a{padding:8px 0;border-radius:0;font-weight:500;font-size:clamp(.8rem,1.2vw,.95rem);color:var(--ink)}
-  nav a.on{background:none;color:var(--navy);box-shadow:inset 0 -3px 0 var(--blue)}
-  .burger{display:none}
-  .hero{grid-template-columns:.9fr 1.1fr;align-items:center;gap:0;padding-top:0}
-  h1{font-size:clamp(2.6rem,4.7vw,4.2rem)}
-  .lead{font-size:clamp(1rem,1.5vw,1.2rem)}
-  .cta .btn{padding:11px 18px;font-size:clamp(.8rem,1.15vw,.95rem)}
-  .visual{margin-top:0}
-  .strip{grid-template-columns:repeat(4,1fr)}
-  .svc+.svc{border:0;border-left:1px solid var(--line)}
-  .svc h3{font-size:clamp(.85rem,1.2vw,1rem)}
-  .svc p{font-size:clamp(.72rem,.95vw,.85rem)}
-}
-/* detail pop-up: cards open content instead of jumping down the page */
-.content-pop{display:none;position:fixed;inset:0;z-index:50;background:rgba(4,18,48,.68);place-items:center;padding:16px;}
-.content-pop.show{display:grid}
-.content-card{position:relative;width:min(100%,680px);max-height:min(88vh,820px);overflow:auto;padding:28px;border-radius:22px;background:#fff;box-shadow:0 24px 80px #06153655;}
-.content-card h2{color:var(--navy);font-size:clamp(1.35rem,4vw,2rem);line-height:1.2;margin:8px 42px 16px 0}
-.content-card p,.content-card li{color:#435575;font-size:.95rem;line-height:1.7;margin:8px 0}
-.content-card ul{padding-left:22px;margin:10px 0}
-.content-close{position:sticky;float:right;top:0;margin:-12px -10px 0 12px;width:40px;height:40px;border:0;border-radius:50%;background:#eaf2ff;color:var(--navy);font-size:1.7rem;line-height:1}
-.svc,.feature,.lesson,.activity-grid article{cursor:pointer}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
-
-.section-head{text-align:center;margin:12px auto 26px;max-width:760px}.section-head span,.eyebrow{display:inline-block;color:var(--blue);font-size:.76rem;font-weight:800;letter-spacing:.12em}.section-head h2,.about h2{color:var(--navy);font-size:clamp(1.6rem,4vw,2.5rem);line-height:1.15;margin:7px 0}.section-head p{color:var(--muted)}#services{padding-top:12px;padding-bottom:42px}.svc{color:inherit;transition:transform .18s,box-shadow .18s}.svc:hover{transform:translateY(-4px);box-shadow:0 12px 28px #0a2a6618}.svc b{display:inline-block;margin-top:9px;color:var(--blue);font-size:.78rem}.learning{padding:54px 0;background:linear-gradient(140deg,#edf6ff,#f8fbff)}.feature-grid{display:grid;grid-template-columns:1fr;gap:16px}.feature{padding:25px;border-radius:22px;box-shadow:0 12px 30px #0a2a6612;background:white}.feature h3{font-size:1.35rem;color:var(--navy);margin:12px 0 7px}.feature p,.feature li{color:#435575;font-size:.92rem}.feature ul{padding-left:19px;margin:13px 0 18px}.tag{display:inline-block;padding:6px 11px;border-radius:99px;background:#eaf2ff;color:#075ed5;font-size:.72rem;font-weight:800}.feature.purple .tag{background:#f1eaff;color:#7437d3}.feature.teal .tag{background:#e3fbf5;color:#07856b}.pill{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border:0;border-radius:99px;background:var(--blue);color:white;font-size:.82rem;font-weight:800}.lesson-area{padding-top:55px;padding-bottom:55px}.lesson-grid{display:grid;grid-template-columns:1fr;gap:12px}.lesson{border:1px solid var(--line);border-radius:16px;background:white;box-shadow:0 6px 20px #0a2a6609;overflow:hidden}.lesson summary{display:flex;align-items:center;gap:12px;padding:16px;cursor:pointer;list-style:none}.lesson summary::-webkit-details-marker{display:none}.lesson summary span:nth-child(2){flex:1}.lesson summary b{display:block;color:var(--navy);font-size:.93rem}.lesson summary small{display:block;color:var(--muted);font-size:.76rem;margin-top:3px}.lesson summary i{font-style:normal;color:var(--blue);font-size:1.25rem}.lesson[open] summary{background:#f2f7ff}.lesson-icon{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:12px;background:#eaf3ff;font-size:1.35rem}.lesson-body{padding:0 17px 17px 70px;color:#435575;font-size:.88rem}.lesson-body p+p{margin-top:8px}.activities{padding:54px 0;background:#f5f9ff}.activity-grid{display:grid;grid-template-columns:1fr;gap:15px}.activity-grid article{padding:23px;background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px #0a2a660c}.activity-emoji{font-size:2rem}.activity-grid h3{color:var(--navy);margin:8px 0}.activity-grid p{color:var(--muted);font-size:.9rem;margin-bottom:15px}.about{display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding-top:55px;padding-bottom:55px}.about p{max-width:720px;color:var(--muted)}.contact-band{background:linear-gradient(110deg,#0b66f0,#063baf);color:white;padding:30px 0}.contact-inner{display:flex;flex-direction:column;gap:18px;align-items:flex-start}.contact-inner h2{font-size:1.45rem}.contact-inner p{opacity:.9}.contact-inner .btn{background:white;color:#075bd4;border-color:white}.footer{background:#07183e;color:white;padding:35px 0 0}.foot-inner{display:grid;grid-template-columns:1fr 1fr;gap:25px;padding-bottom:28px}.foot-logo{width:160px;height:66px;filter:brightness(0) invert(1)}.foot-inner p{font-size:.82rem;color:#d1ddf4}.foot-inner div:not(:first-child){display:flex;flex-direction:column;gap:8px}.foot-inner b{margin-bottom:4px}.foot-inner a{font-size:.84rem;color:#d1ddf4}.copyright{border-top:1px solid #ffffff26;padding:15px 20px;text-align:center;font-size:.75rem;color:#d1ddf4}.quiz-pop{display:none;position:fixed;inset:0;z-index:30;background:#061536b8;place-items:center;padding:18px}.quiz-pop.show{display:grid}.quiz-card{position:relative;width:min(100%,440px);padding:28px;border-radius:22px;background:white}.quiz-card h3{color:var(--navy);margin:10px 0 18px}.quiz-close{position:absolute;right:14px;top:10px;border:0;background:none;font-size:1.8rem;color:var(--muted)}#quizOptions{display:grid;gap:9px}#quizOptions button{padding:12px;border:1px solid var(--line);border-radius:12px;background:#f7faff;text-align:left;color:var(--navy)}#quizResult{margin-top:14px;font-weight:700;color:var(--blue)}
-
-/* learner dashboard */
-.dashboard-pop{display:none;position:fixed;inset:0;z-index:40;background:#061536b8;place-items:center;padding:14px;overflow:auto}
-.dashboard-pop.show{display:grid}
-.dashboard-card{position:relative;width:min(100%,760px);max-height:92vh;overflow:auto;padding:25px;border-radius:22px;background:#f6faff;box-shadow:0 24px 70px #06153644}
-.dashboard-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding-right:32px;margin-bottom:18px}
-.dashboard-head h2{color:var(--navy);font-size:1.55rem}.dashboard-head p{color:var(--muted);font-size:.88rem}
-.dashboard-close{position:absolute;right:15px;top:10px;border:0;background:none;font-size:2rem;color:var(--muted)}
-.dash-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
-.dash-stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px}.dash-stat b{display:block;color:var(--blue);font-size:1.45rem}.dash-stat span{font-size:.76rem;color:var(--muted)}
-.dash-progress{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;margin:12px 0}
-.dash-progress h3{color:var(--navy);font-size:1rem;margin-bottom:8px}.progress-track{height:9px;border-radius:99px;background:#e6eefb;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#0b66f0,#53a5ff);border-radius:99px;transition:width .2s}
-.dash-list{display:grid;gap:8px;margin-top:12px}.dash-row{display:flex;align-items:center;gap:10px;padding:10px;border-radius:11px;background:#f7faff;font-size:.83rem}.dash-row span:nth-child(2){flex:1}.dash-done{color:#16a34a;font-weight:800}.dash-open{border:0;background:#eaf2ff;color:#075ed5;padding:7px 10px;border-radius:99px;font-weight:700;font-size:.75rem}
-.mark-complete{display:inline-flex;margin-top:16px;padding:11px 16px;border:0;border-radius:99px;background:var(--blue);color:#fff;font-weight:800}.mark-complete.done{background:#e5f7ed;color:#138345}
-.dash-note{margin-top:14px;padding:12px;border-radius:12px;background:#edf5ff;color:#526783;font-size:.78rem}
-@media(max-width:420px){.dash-stats{gap:6px}.dash-stat{padding:10px}.dash-stat b{font-size:1.2rem}.dashboard-card{padding:20px 15px}}
-@media(min-width:650px){.feature-grid{grid-template-columns:repeat(2,1fr)}.lesson-grid{grid-template-columns:repeat(2,1fr)}.activity-grid{grid-template-columns:repeat(3,1fr)}.contact-inner{flex-direction:row;align-items:center;justify-content:space-between}.foot-inner{grid-template-columns:2fr 1fr 1fr}.about{flex-direction:row;align-items:center;justify-content:space-between}}
-@media(min-width:900px){.feature-grid{grid-template-columns:repeat(3,1fr)}.svc{padding:20px 15px}}
-
+:root{--blue:#0b66f0;--navy:#09265c;--sky:#eaf3ff;--ink:#1d2c45;--muted:#69778e;--line:#e4ebf5;--green:#16a34a;--white:#fff;--shadow:0 14px 40px rgba(15,45,90,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Plus Jakarta Sans",Arial,sans-serif;color:var(--ink);background:#f7faff;line-height:1.55}button,input,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}
+.topline{background:var(--navy);color:#fff;text-align:center;padding:8px 12px;font-size:.78rem}
+header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 18px #09265c0b}.head{display:flex;align-items:center;gap:20px;min-height:82px}.logo{width:174px;height:72px;flex:none}.search{display:flex;align-items:center;flex:1;max-width:520px;background:#f3f7fd;border:1px solid var(--line);border-radius:13px;padding:0 14px}.search input{border:0;outline:0;background:transparent;width:100%;padding:13px 8px;color:var(--ink)}.search button{border:0;background:none;color:var(--blue);font-size:1.2rem}.head-actions{display:flex;gap:10px;margin-left:auto}.icon-btn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 13px;color:var(--navy);font-weight:700;cursor:pointer}.cart-count{display:inline-grid;place-items:center;background:var(--blue);color:white;border-radius:50%;min-width:21px;height:21px;font-size:.72rem;margin-left:4px}.navline{border-top:1px solid #f0f3f8}.navlinks{display:flex;gap:28px;align-items:center;min-height:44px;font-size:.88rem;font-weight:700;color:#33445f}.navlinks a:hover{color:var(--blue)}.mobile-search{display:none}
+.hero{padding:24px 0 8px}.hero img{display:block;width:100%;height:auto;max-height:360px;object-fit:cover;border-radius:22px;box-shadow:var(--shadow)}
+.hero-copy{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 4px 8px}.eyebrow{color:var(--blue);font-weight:800;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase}.hero h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.08;letter-spacing:-.05em;color:var(--navy);margin:8px 0}.hero p{color:var(--muted);max-width:590px;margin:0}.primary{display:inline-flex;justify-content:center;align-items:center;border:0;border-radius:12px;background:var(--blue);color:#fff;padding:13px 20px;font-weight:800;cursor:pointer}.primary:hover{background:#0755cb}.secondary{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:12px 17px;font-weight:700;cursor:pointer}
+.section{padding:32px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}.section h2{margin:0;color:var(--navy);font-size:1.55rem;letter-spacing:-.03em}.section-head p{margin:5px 0 0;color:var(--muted);font-size:.9rem}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:13px}.category{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 10px;text-align:center;cursor:pointer;transition:.2s}.category:hover,.category.active{border-color:#9fc4ff;background:#f0f6ff;transform:translateY(-2px)}.cat-icon{width:52px;height:52px;border-radius:16px;background:var(--sky);display:grid;place-items:center;margin:0 auto 9px;font-size:1.65rem}.category b{font-size:.85rem;color:var(--navy)}
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 20px}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;color:#52627a;font-weight:700;font-size:.82rem;cursor:pointer}.chip.active,.chip:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.product{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 5px 18px #09265c08;display:flex;flex-direction:column}.product-art{height:178px;background:linear-gradient(145deg,#eef5ff,#dceaff);display:grid;place-items:center;font-size:4.2rem;position:relative}.tag{position:absolute;top:12px;left:12px;background:#fff;color:var(--blue);border-radius:999px;padding:5px 9px;font-size:.68rem;font-weight:800}.product-info{padding:15px;display:flex;flex-direction:column;flex:1}.product-info small{color:var(--muted);font-weight:700}.product-info h3{font-size:.97rem;color:var(--navy);margin:5px 0 8px;line-height:1.35}.price{font-weight:800;color:var(--blue);font-size:.92rem;margin-top:auto;padding:5px 0 12px}.product-buttons{display:flex;gap:8px}.product-buttons button{flex:1;padding:10px 8px;font-size:.78rem;border-radius:10px}.add{background:var(--blue);color:#fff;border:1px solid var(--blue);font-weight:800;cursor:pointer}.ask{background:#fff;color:var(--navy);border:1px solid var(--line);font-weight:800;cursor:pointer}
+.info-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:18px}.info{display:flex;gap:12px;align-items:center}.info-icon{width:44px;height:44px;border-radius:14px;background:var(--sky);display:grid;place-items:center;font-size:1.3rem}.info b{display:block;color:var(--navy);font-size:.88rem}.info span{color:var(--muted);font-size:.78rem}
+footer{margin-top:35px;background:#071d49;color:#dbe7fa;padding:35px 0 20px}.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}.foot p{color:#aebed8;max-width:370px;font-size:.88rem}.foot-links{display:flex;gap:18px;flex-wrap:wrap;font-size:.85rem}.copyright{border-top:1px solid #ffffff22;margin-top:25px;padding-top:16px;color:#aebed8;font-size:.76rem}
+.overlay{display:none;position:fixed;inset:0;background:#071d4977;z-index:50}.overlay.show{display:block}.drawer{position:absolute;right:0;top:0;height:100%;width:min(470px,100%);background:#fff;padding:22px;overflow:auto;box-shadow:-10px 0 35px #071d4922}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.drawer-head h2{margin:0;color:var(--navy)}.close{border:0;background:#eff4fb;border-radius:10px;width:38px;height:38px;font-size:1.4rem;cursor:pointer}.cart-row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:16px 0;border-bottom:1px solid var(--line)}.cart-row b{color:var(--navy);font-size:.9rem}.cart-row small{display:block;color:var(--muted)}.qty{display:flex;align-items:center;gap:9px}.qty button{border:1px solid var(--line);background:#fff;border-radius:7px;width:28px;height:28px;cursor:pointer}.cart-total{display:flex;justify-content:space-between;font-weight:800;color:var(--navy);padding:18px 0}.cart-note{font-size:.78rem;color:var(--muted);margin:8px 0 15px}.checkout-fields{display:grid;gap:10px}.checkout-fields input,.checkout-fields textarea,.checkout-fields select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;outline-color:#9fc4ff}.checkout-fields textarea{min-height:75px;resize:vertical}.checkout-fields label{font-size:.8rem;font-weight:700;color:#45546c}.full{width:100%}.empty{padding:35px 10px;text-align:center;color:var(--muted)}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;z-index:80;font-size:.85rem;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr)}.info-strip{grid-template-columns:1fr}.head{flex-wrap:wrap;padding:10px 0}.logo{width:145px;height:60px}.search{order:3;max-width:none;flex-basis:100%}.head-actions{margin-left:auto}.navlinks{gap:18px;overflow:auto;white-space:nowrap}.hero-copy{align-items:flex-start;flex-direction:column}.hero img{max-height:250px}}
+@media(max-width:520px){.wrap{width:calc(100% - 26px)}.topline{font-size:.7rem}.head{min-height:0}.logo{width:125px;height:54px}.icon-btn{padding:9px 10px}.navlinks{gap:17px;font-size:.8rem}.hero{padding-top:14px}.hero img{border-radius:14px;min-height:120px;object-fit:cover}.section{padding:25px 0}.section h2{font-size:1.3rem}.categories{gap:9px}.category{padding:13px 5px}.cat-icon{width:44px;height:44px;font-size:1.4rem}.category b{font-size:.75rem}.products{gap:10px}.product-art{height:130px;font-size:3.2rem}.product-info{padding:11px}.product-info h3{font-size:.85rem}.product-buttons{flex-direction:column}.product-buttons button{padding:9px}.info-strip{padding:17px}}
 </style>
-<style>
- .dashboard-page{display:block!important;position:static!important;inset:auto!important;background:transparent!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;padding:35px 16px!important;z-index:auto!important}
- .dashboard-page .dashboard-card{max-width:1000px;margin:0 auto;max-height:none;overflow:visible;position:relative}
- .dashboard-page .dashboard-close{display:none}
- .dashboard-page .dash-note{display:block}
- body{min-height:100vh}
- </style>
-<style>
-.kst-page{padding:54px 20px 70px;max-width:1180px;margin:0 auto}
-.kst-hero{background:linear-gradient(135deg,#e8f2ff 0%,#fff 72%);border:1px solid #d7e7fb;border-radius:28px;padding:clamp(28px,5vw,64px);margin:22px auto 34px}
-.kst-hero h1{font-size:clamp(2.1rem,5vw,4rem);line-height:1.08;max-width:850px;margin:12px 0 18px;color:#0a2a66}
-.kst-hero p{font-size:1.08rem;line-height:1.75;max-width:760px;color:#45556d}
-.kst-eyebrow{color:#0b66f0;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
-.kst-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.kst-section{margin:42px 0}
-.kst-section h2{color:#0a2a66;font-size:clamp(1.55rem,3vw,2.25rem);margin:0 0 12px}
-.kst-section>p{max-width:780px;line-height:1.75;color:#536176}
-.kst-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:22px}
-.kst-card{padding:24px;border:1px solid #dce7f4;border-radius:20px;background:#fff;box-shadow:0 8px 24px rgba(10,42,102,.05)}
-.kst-card h3{margin:0 0 10px;color:#0a2a66}
-.kst-card p{color:#5a6678;line-height:1.65;margin:0 0 14px}
-.kst-link{font-weight:800;color:#0b66f0;text-decoration:none}
-.kst-note{background:#f4f8ff;border-left:4px solid #0b66f0;border-radius:12px;padding:18px 20px;color:#40516b;line-height:1.65}
-.kst-list{padding-left:20px;color:#536176;line-height:1.9}
-.kst-steps{counter-reset:step}
-.kst-step{position:relative;padding:20px 20px 20px 58px;border:1px solid #dce7f4;border-radius:16px;background:#fff}
-.kst-step:before{counter-increment:step;content:counter(step);position:absolute;left:18px;top:18px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#e8f2ff;color:#0b66f0;font-weight:800}
-@media(max-width:640px){.kst-page{padding:30px 16px 50px}.kst-hero{border-radius:20px}}
-</style>
-
 </head>
-<body data-page="home" id="top">
-<svg aria-hidden="true" height="0" style="position:absolute" width="0">
-<symbol id="logo" viewbox="0 0 220 90"><path d="M18 47C35 5 112 -2 173 15" fill="none" stroke="#0875ef" stroke-linecap="round" stroke-width="7"></path><path d="M10 55C45 18 117 10 190 27" fill="none" stroke="#0875ef" stroke-linecap="round" stroke-width="3"></path><text fill="#071b4b" font-family="Arial,sans-serif" font-size="55" font-style="italic" font-weight="900" letter-spacing="-5" x="47" y="57">KST</text><text fill="#071b4b" font-family="Arial,sans-serif" font-size="12" font-weight="800" letter-spacing="1.3" x="47" y="76">KST-TECHNOLOGY</text></symbol>
-<symbol id="wa" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke-width="4.5" transform="translate(7.2 7.2) scale(.4)"></path></symbol>
-<symbol id="tel" viewbox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></symbol>
-<symbol id="mail" viewbox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"></path><path d="m22 6-10 7L2 6"></path></symbol>
-<symbol id="shield" viewbox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></symbol>
-<symbol id="lock" viewbox="0 0 24 24"><rect height="11" rx="2" width="18" x="3" y="11"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></symbol>
-<symbol id="users" viewbox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></symbol>
-<symbol id="ban" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="m4.93 4.93 14.14 14.14"></path></symbol>
-<symbol id="chat" viewbox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M8 10h.01M12 10h.01M16 10h.01"></path></symbol>
-<symbol id="bulb" viewbox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"></path></symbol>
-<symbol id="go" viewbox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></symbol>
-<symbol id="menu" viewbox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"></path></symbol>
-</svg>
-<div class="top">
-<header id="hdr">
-<div class="wrap bar">
-<a aria-label="KST home" class="brand" href="index.html">
-<svg aria-hidden="true" class="logo"><use href="#logo"></use></svg>
-</a>
-<nav aria-label="Main" id="nav">
-<a href="index.html">Home</a>
-<a href="shop.html">Tech Store</a>
-<a href="sourcing.html">Product Sourcing</a>
-<a href="services.html">Digital Solutions</a>
-<a href="education.html">Education</a>
-<a href="community.html">Community</a>
-<a href="resources.html">Resources</a>
-<a href="dashboard.html">My Dashboard</a>
-<a href="about.html">About Us</a>
-<a href="contact.html">Contact</a>
-</nav>
-<a class="btn solid sm" href="https://wa.me/2347048724126" rel="noopener" target="_blank"><svg aria-hidden="true" class="i"><use href="#wa"></use></svg>WhatsApp Us</a>
-<button aria-controls="nav" aria-expanded="false" aria-label="Menu" class="burger" id="menu"><svg aria-hidden="true" class="i"><use href="#menu"></use></svg></button>
-</div>
+<body>
+<div class="topline">KST-TECHNOLOGY • Your technology shopping destination</div>
+<header>
+  <div class="wrap head">
+    <a href="#home" aria-label="KST home">
+      <svg class="logo" viewBox="0 0 220 90" role="img" aria-label="KST-TECHNOLOGY logo">
+        <path d="M18 47C35 5 112 -2 173 15" fill="none" stroke="#0875ef" stroke-linecap="round" stroke-width="7"/>
+        <path d="M10 55C45 18 117 10 190 27" fill="none" stroke="#0875ef" stroke-linecap="round" stroke-width="3"/>
+        <text fill="#071b4b" font-family="Arial,sans-serif" font-size="55" font-style="italic" font-weight="900" letter-spacing="-5" x="47" y="57">KST</text>
+        <text fill="#071b4b" font-family="Arial,sans-serif" font-size="12" font-weight="800" letter-spacing="1.3" x="47" y="76">KST-TECHNOLOGY</text>
+      </svg>
+    </a>
+    <form class="search" id="searchForm" role="search"><input id="searchInput" type="search" placeholder="Search phones, laptops, accessories..." aria-label="Search products"><button aria-label="Search">⌕</button></form>
+    <div class="head-actions"><button class="icon-btn" id="cartOpen" type="button">🛒 Cart <span class="cart-count" id="cartCount">0</span></button></div>
+  </div>
+  <div class="navline"><nav class="wrap navlinks"><a href="#home">Home</a><a href="#shop">Shop all</a><a href="#categories">Categories</a><a href="#featured">Featured</a><a href="#contact">Contact</a></nav></div>
 </header>
-<main>
-<section class="wrap hero kst-home-hero">
-<div class="copy">
-<span class="badge">KST TECHNOLOGY • PRODUCTS • SOLUTIONS • SUPPORT</span>
-<h1>Technology for the way you <em>live, work and grow.</em></h1>
-<p class="lead">KST TECHNOLOGY connects people and businesses with useful technology products, digital solutions and dependable technical support.</p>
-<p class="lead">Shop available devices, request a product we do not currently have, or get help with digital services and everyday technology.</p>
-<div class="cta" id="contact">
-<a class="btn wa" href="shop.html">Explore Tech Store →</a>
-<a class="btn" href="sourcing.html">Request Product Sourcing →</a>
-<a class="btn" href="services.html">Explore Digital Solutions →</a>
-</div>
-<p class="assure">Not limited to items in stock • Product requests welcome • Availability confirmed before orders</p>
-</div>
-<div class="visual kst-home-visual">
-<div class="kst-home-card"><span>01</span><h2>KST TECH STORE</h2><p>Phones, laptops, electronics and accessories. Ask about available products or request something specific.</p><a href="shop.html">Explore the store →</a></div>
-<div class="kst-home-card"><span>02</span><h2>KST PRODUCT SOURCING</h2><p>We help source requested products from suitable suppliers in Nigeria and internationally.</p><a href="sourcing.html">Request a product →</a></div>
-<div class="kst-home-card"><span>03</span><h2>KST DIGITAL SOLUTIONS</h2><p>Website development, technical support, account assistance and digital safety services.</p><a href="services.html">View solutions →</a></div>
-</div>
-</section>
-<style>
-.kst-home-hero{align-items:center!important;gap:28px!important}
-.kst-home-hero .copy{max-width:600px}
-.kst-home-hero h1{max-width:620px}
-.kst-home-visual{display:grid!important;grid-template-columns:1fr!important;gap:12px!important;align-content:center}
-.kst-home-card{background:#fff;border:1px solid #d8e7fb;border-radius:16px;padding:17px 19px;box-shadow:0 8px 24px rgba(11,54,110,.07)}
-.kst-home-card span{color:#0b66f0;font-size:12px;font-weight:800;letter-spacing:1px}
-.kst-home-card h2{font-size:18px;margin:5px 0 7px;color:#08295b}
-.kst-home-card p{font-size:14px;line-height:1.55;margin:0 0 8px;color:#38516f}
-.kst-home-card a{font-weight:700;color:#0b66f0;text-decoration:none;font-size:13px}
-@media(max-width:760px){.kst-home-hero{display:block!important}.kst-home-visual{margin-top:22px}.kst-home-hero .cta{flex-wrap:wrap}}
-</style>
-<section aria-label="Our services" class="wrap" id="services" style="display:none">
-<div class="section-head"><span>OUR SERVICES</span><h2>Practical help for your digital life</h2><p>Choose a topic to explore useful guides and support.</p></div>
-<div class="strip">
-<a class="svc" href="#account-guide"><span class="ico"><svg class="i"><use href="#shield"></use></svg></span><div><h3>Account Recovery</h3><p>Safe steps to regain access to accounts.</p><b>Explore guide →</b></div></a>
-<a class="svc" href="#scam-guide"><span class="ico"><svg class="i"><use href="#ban"></use></svg></span><div><h3>Scam Protection</h3><p>Recognise suspicious messages and fraud.</p><b>Explore guide →</b></div></a>
-<a class="svc" href="#tech-guide"><span class="ico"><svg class="i"><use href="#chat"></use></svg></span><div><h3>Everyday Tech Support</h3><p>Helpful phone, app and internet tutorials.</p><b>Explore guide →</b></div></a>
-<a class="svc" href="#safety-guide"><span class="ico"><svg class="i"><use href="#bulb"></use></svg></span><div><h3>Safety Tips</h3><p>Protect your privacy and devices online.</p><b>Explore guide →</b></div></a>
-</div>
-</section>
-<section class="learning" id="education" style="display:none"><div class="wrap">
-<div class="section-head"><span>EDUCATION HUB</span><h2>Learn something valuable today</h2><p>Simple, practical lessons to help you solve digital problems, protect your accounts and stay safe online.</p></div>
-<div class="feature-grid">
-
-
-<article class="feature teal"><div class="tag">DIGITAL SKILLS</div><h3>Technology tutorials</h3><p>Build useful everyday skills with practical guides for phones, websites, apps and online tools.</p><ul><li>Smartphone and app skills</li><li>Website and productivity basics</li><li>Digital career starter skills</li></ul><a class="pill" href="#tech-guide">Explore tutorials →</a></article>
-</div>
-</div></section>
-<section class="wrap lesson-area" id="resources" style="display:none"><div class="section-head"><span>LEARNING LIBRARY</span><h2>Tap a lesson to read more</h2><p>Short learning cards with practical information inside.</p></div>
-<div class="lesson-grid">
-<details class="lesson" id="account-recovery"><summary><span class="lesson-icon">🔐</span><span><b>How to recover a hacked or locked account</b><small>Account support · 5 min read</small></span><i>＋</i></summary><div class="lesson-body"><p>Start by using the platform's official account-recovery page. Secure the email or phone number linked to the account, change reused passwords, sign out unknown sessions and enable two-step verification. Never share a verification code with anyone claiming they can recover the account for you.</p></div></details>
-<details class="lesson" id="password-guide"><summary><span class="lesson-icon">🔑</span><span><b>Create and manage strong passwords</b><small>Account security · 4 min read</small></span><i>＋</i></summary><div class="lesson-body"><p>Use a different, strong password for each important account. A password manager can help you create and store them. Turn on two-step verification wherever it is available, and never share passwords or one-time codes with anyone.</p></div></details>
-<details class="lesson" id="phishing-guide"><summary><span class="lesson-icon">🛡️</span><span><b>Recognise phishing links and fake support messages</b><small>Online safety · 4 min read</small></span><i>＋</i></summary><div class="lesson-body"><p>Scammers may send messages that create urgency and ask you to click a link, share a password or reveal a verification code. Check the sender carefully, visit websites by typing their official address yourself and contact support only through verified channels.</p></div></details>
-
-<details class="lesson" id="account-guide"><summary><span class="lesson-icon">🛡️</span><span><b>Steps to secure an online account</b><small>Account recovery · 3 min read</small></span><i>＋</i></summary><div class="lesson-body"><p>Use a unique password, enable two-factor authentication, keep recovery email and phone details current, and review active sessions regularly.</p><p>If locked out, use the service's official recovery page. Never pay strangers who promise guaranteed recovery.</p></div></details>
-<details class="lesson" id="scam-guide"><summary><span class="lesson-icon">🚨</span><span><b>How to recognise an online scam</b><small>Scam protection · 3 min read</small></span></summary><div class="lesson-body"><p>Warning signs include urgent threats, guaranteed returns, requests for OTPs or passwords, suspicious links and pressure to send money quickly.</p><p>Pause, verify through an official channel and report suspicious accounts or messages.</p></div></details>
-<details class="lesson" id="tech-guide"><summary><span class="lesson-icon">📱</span><span><b>Basic smartphone troubleshooting</b><small>Tech support · 3 min read</small></span></summary><div class="lesson-body"><p>Restart your phone, check your connection, update the app, confirm available storage and review app permissions. Back up important data before major resets.</p></div></details>
-<details class="lesson" id="safety-guide"><summary><span class="lesson-icon">🔒</span><span><b>Browse the internet more safely</b><small>Safety tips · 3 min read</small></span></summary><div class="lesson-body"><p>Keep your browser updated, use trusted websites, avoid unknown downloads, check website addresses carefully and do not reuse passwords.</p></div></details>
-</div>
-</section>
-<section class="activities" id="community" style="display:none"><div class="wrap"><div class="section-head"><span>KST COMMUNITY</span><h2>Learn together. Grow together.</h2><p>Take part in activities that make learning practical and enjoyable.</p></div><div class="activity-grid">
-<article><div class="activity-emoji">🧠</div><h3>Quick Knowledge Quiz</h3><p>Test your knowledge of account security, scam prevention and online safety.</p><button class="pill" onclick="startQuiz()">Start a sample quiz →</button></article>
-<article><div class="activity-emoji">🏁</div><h3>Weekly Challenges</h3><p>Try a learning challenge, practise a new skill and share what you discover.</p><a class="pill" href="https://t.me/" rel="noopener" target="_blank">Community updates →</a></article>
-<article><div class="activity-emoji">💬</div><h3>Ask &amp; Discuss</h3><p>Connect with learners, ask questions and exchange useful ideas.</p><a class="pill" href="https://wa.me/2347048724126" rel="noopener" target="_blank">Talk to KST →</a></article>
-</div></div></section>
-<section class="wrap about" id="about" style="display:none"><div><span class="eyebrow">ABOUT KST</span><h2>Learn • Trade • Grow • Stay Safe</h2><p>KST-TECHNOLOGY is a learning and digital support community focused on practical education, safer online habits and useful technology skills. Our goal is to make complex topics easier to understand.</p></div><a class="btn solid" href="https://wa.me/2347048724126" rel="noopener" target="_blank">Contact our team →</a></section>
-<section class="contact-band"><div class="wrap contact-inner"><div><h2>Need a product or a technology solution?</h2><p>Contact KST to ask about products, request sourcing or discuss a digital service.</p></div><a class="btn solid" href="https://wa.me/2347048724126" rel="noopener" target="_blank">Chat on WhatsApp →</a></div></section>
-<footer class="footer"><div class="wrap foot-inner"><div><svg class="foot-logo"><use href="#logo"></use></svg><p>Smarter Tech. Safer You.</p></div><div><b>Explore</b><a href="shop.html">Tech Store</a><a href="sourcing.html">Product Sourcing</a><a href="services.html">Digital Solutions</a><a href="education.html">Education</a><a href="community.html">Community</a></div><div><b>Contact</b><a href="mailto:kstsupport1@gmail.com">Email KST</a><a href="https://wa.me/2347048724126">WhatsApp</a></div></div><div class="copyright">© <span id="year"></span> KST-TECHNOLOGY. Learn • Trade • Grow • Stay Safe.</div></footer>
-<div aria-labelledby="dashboardTitle" aria-modal="true" class="dashboard-pop" id="dashboardPop" role="dialog">
-<div class="dashboard-card"><button aria-label="Close dashboard" class="dashboard-close" onclick="closeDashboard()" type="button">×</button>
-<div class="dashboard-head"><div><span class="eyebrow">KST LEARNER SPACE</span><h2 id="dashboardTitle">My Learning Dashboard</h2><p>Your learning activity and completed lessons.</p></div></div>
-<div class="dash-stats"><div class="dash-stat"><b id="dashCompleted">0</b><span>Lessons completed</span></div><div class="dash-stat"><b id="dashRemaining">8</b><span>Lessons to explore</span></div><div class="dash-stat"><b id="dashPercent">0%</b><span>Overall progress</span></div></div>
-<div class="dash-progress"><h3>Learning progress</h3><div class="progress-track"><div class="progress-fill" id="dashBar"></div></div><div class="dash-list" id="dashList"></div></div>
-<p class="dash-note">Your progress is saved on this browser and device. It is not yet linked to a personal account, so it will not automatically sync to another phone or browser.</p>
-</div>
-</div>
-<div aria-labelledby="contentTitle" aria-modal="true" class="content-pop" id="contentPop" role="dialog">
-<div class="content-card"><button aria-label="Close" class="content-close" onclick="closeContent()" type="button">×</button><span class="eyebrow">KST LEARNING &amp; SUPPORT</span><h2 id="contentTitle"></h2><div id="contentBody"></div></div>
-</div>
-<div aria-labelledby="quizTitle" aria-modal="true" class="quiz-pop" id="quizPop" role="dialog"><div class="quiz-card"><button aria-label="Close" class="quiz-close" onclick="closeQuiz()">×</button><span class="eyebrow">KST QUICK QUIZ</span><h3 id="quizTitle">Which detail should you never share?</h3><div id="quizOptions"><button onclick="answerQuiz(false)">Your public username</button><button onclick="answerQuiz(true)">Your wallet seed phrase</button><button onclick="answerQuiz(false)">A public website link</button></div><p aria-live="polite" id="quizResult"></p></div></div>
+<main id="home" class="wrap">
+  <section class="hero">
+    <img src="assets/shop-hero-products.png" alt="Laptops, smartphones, headphones, earbuds and smartwatch">
+    <div class="hero-copy">
+      <div><span class="eyebrow">Welcome to KST Tech Store</span><h1>Find the tech you<br>love. Shop smarter.</h1><p>Explore phones, computers, electronics and everyday accessories. Add items to your cart and send your order request directly to KST.</p></div>
+      <a class="primary" href="#shop">Explore products&nbsp; →</a>
+    </div>
+  </section>
+  <section class="section" id="categories">
+    <div class="section-head"><div><h2>Shop by category</h2><p>Browse the products you're looking for.</p></div></div>
+    <div class="categories">
+      <button class="category" data-category="Phones"><span class="cat-icon">📱</span><b>Phones</b></button>
+      <button class="category" data-category="Laptops"><span class="cat-icon">💻</span><b>Laptops</b></button>
+      <button class="category" data-category="Audio"><span class="cat-icon">🎧</span><b>Audio</b></button>
+      <button class="category" data-category="Wearables"><span class="cat-icon">⌚</span><b>Wearables</b></button>
+      <button class="category" data-category="Accessories"><span class="cat-icon">🔌</span><b>Accessories</b></button>
+      <button class="category" data-category="Other"><span class="cat-icon">🖥️</span><b>Other tech</b></button>
+    </div>
+  </section>
+  <section class="section" id="shop">
+    <div class="section-head"><div><h2>Explore our store</h2><p>Product examples are placeholders until KST adds confirmed stock and prices.</p></div><button class="secondary" id="clearFilters" type="button">View all</button></div>
+    <div class="filters" id="filters"><button class="chip active" data-filter="All">All products</button><button class="chip" data-filter="Phones">Phones</button><button class="chip" data-filter="Laptops">Laptops</button><button class="chip" data-filter="Audio">Audio</button><button class="chip" data-filter="Wearables">Wearables</button><button class="chip" data-filter="Accessories">Accessories</button></div>
+    <div class="products" id="productGrid"></div>
+  </section>
+  <section class="section" id="featured">
+    <div class="info-strip">
+      <div class="info"><div class="info-icon">📦</div><div><b>Product sourcing</b><span>Ask us to source an item not listed.</span></div></div>
+      <div class="info"><div class="info-icon">💬</div><div><b>Order assistance</b><span>Confirm price and availability with our team.</span></div></div>
+      <div class="info"><div class="info-icon">🚚</div><div><b>Delivery enquiries</b><span>Ask about delivery options for your location.</span></div></div>
+    </div>
+  </section>
 </main>
+<footer id="contact"><div class="wrap"><div class="foot"><div><strong>KST-TECHNOLOGY</strong><p>Your online destination for phones, computers, electronics and accessories. Contact us to confirm product availability, pricing and delivery.</p></div><div><strong>Contact KST</strong><p>WhatsApp: +234 704 872 4126<br>Email: kstsupport1@gmail.com</p><div class="foot-links"><a href="https://wa.me/2347048724126">WhatsApp us</a><a href="mailto:kstsupport1@gmail.com">Email us</a></div></div></div><div class="copyright">© <span id="year"></span> KST-TECHNOLOGY. All rights reserved.</div></div></footer>
+
+<div class="overlay" id="cartOverlay" aria-hidden="true">
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="drawer-head"><h2 id="cartTitle">Your cart</h2><button class="close" id="cartClose" aria-label="Close cart">×</button></div>
+    <div id="cartItems"></div>
+    <div id="checkoutArea"></div>
+  </aside>
 </div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-var h=document.getElementById("hdr"),m=document.getElementById("menu");
-function t(o){h.classList.toggle("open",o);m.setAttribute("aria-expanded",o)}
-m.addEventListener("click",function(){t(!h.classList.contains("open"))});
-document.querySelectorAll("nav a").forEach(function(a){a.addEventListener("click",function(){t(false)})});
- document.getElementById("dashboardPop").addEventListener("click",function(ev){if(ev.target===this)closeDashboard()});
-document.getElementById("year").textContent=new Date().getFullYear();
-var KST_LESSONS=[{id:"account-recovery",title:"Recover a hacked or locked account",group:"Digital Support"},{id:"phishing-guide",title:"Recognise phishing links and fake support messages",group:"Online Safety"},{id:"account-guide",title:"Steps to secure an online account",group:"Account Security"},{id:"scam-guide",title:"How to recognise an online scam",group:"Scam Protection"},{id:"password-guide",title:"Create and manage strong passwords",group:"Account Security"}];
-var KST_PROGRESS_KEY="kst_learning_progress_v1";
-function getKSTProgress(){try{return JSON.parse(localStorage.getItem(KST_PROGRESS_KEY)||"[]").filter(function(id){return KST_LESSONS.some(function(x){return x.id===id})})}catch(e){return []}}
-function saveKSTProgress(ids){try{localStorage.setItem(KST_PROGRESS_KEY,JSON.stringify(ids))}catch(e){}}
-function refreshDashboard(){var done=getKSTProgress(),total=KST_LESSONS.length,pct=Math.round(done.length/total*100);document.getElementById("dashCompleted").textContent=done.length;document.getElementById("dashRemaining").textContent=total-done.length;document.getElementById("dashPercent").textContent=pct+"%";document.getElementById("dashBar").style.width=pct+"%";var list=document.getElementById("dashList");list.innerHTML="";KST_LESSONS.forEach(function(item){var row=document.createElement("div");row.className="dash-row";var title=document.createElement("span");title.textContent=item.title;var status=document.createElement("span");status.className=done.indexOf(item.id)>=0?"dash-done":"";status.textContent=done.indexOf(item.id)>=0?"✓ Completed":"Not started";var btn=document.createElement("button");btn.className="dash-open";btn.textContent="Open";btn.addEventListener("click",function(){closeDashboard();var target=document.getElementById(item.id);if(target)lessonContent(target)});row.append(title,status,btn);list.appendChild(row)})}
-function openDashboard(){refreshDashboard();document.getElementById("dashboardPop").classList.add("show");document.body.style.overflow="hidden";t(false)}
-function closeDashboard(){document.getElementById("dashboardPop").classList.remove("show");document.body.style.overflow=""}
-
-function startQuiz(){document.getElementById("quizPop").classList.add("show");document.getElementById("quizResult").textContent=""}
-function closeQuiz(){document.getElementById("quizPop").classList.remove("show")}
-function answerQuiz(correct){document.getElementById("quizResult").textContent=correct?"Correct! Never share your seed phrase with anyone.":"Not quite. A seed phrase must stay private. Try again!"}
-
-// Open cards in a focused pop-up rather than scrolling to an anchor.
-var contentPop=document.getElementById("contentPop");
-var contentTitle=document.getElementById("contentTitle");
-var contentBody=document.getElementById("contentBody");
-function openContent(title,html){contentTitle.textContent=title;contentBody.innerHTML=html;contentPop.classList.add("show");document.body.style.overflow="hidden";}
-function closeContent(){contentPop.classList.remove("show");document.body.style.overflow="";}
-function lessonContent(el){
-  var summary=el.querySelector("summary");
-  var body=el.querySelector(".lesson-body");
-  var title=summary?summary.querySelector("b").textContent:"KST Guide";
-  var html=body?body.innerHTML:"<p>More learning content will be added here.</p>";
-  var done=getKSTProgress().indexOf(el.id)>=0;
-  html += '<button type="button" class="mark-complete '+(done?'done':'')+'" id="markLessonBtn" data-lesson="'+el.id+'">'+(done?'✓ Completed — mark as unfinished':'Mark lesson as complete ✓')+'</button>';
-  openContent(title,html);
-  var mark=document.getElementById("markLessonBtn");
-  mark.addEventListener("click",function(){var ids=getKSTProgress(),idx=ids.indexOf(el.id);if(idx>=0){ids.splice(idx,1);mark.textContent="Mark lesson as complete ✓";mark.classList.remove("done")}else{ids.push(el.id);mark.textContent="✓ Completed — mark as unfinished";mark.classList.add("done")}saveKSTProgress(ids);});
+/* KST starter catalogue. Replace these sample entries with real products, images and confirmed prices. */
+const products = [
+ {id:1,name:"Smartphone",category:"Phones",icon:"📱",tag:"Popular"},
+ {id:2,name:"Android Smartphone",category:"Phones",icon:"📲",tag:"New"},
+ {id:3,name:"Laptop Computer",category:"Laptops",icon:"💻",tag:"Popular"},
+ {id:4,name:"Wireless Headphones",category:"Audio",icon:"🎧",tag:"Featured"},
+ {id:5,name:"Wireless Earbuds",category:"Audio",icon:"🎵",tag:""},
+ {id:6,name:"Smart Watch",category:"Wearables",icon:"⌚",tag:"New"},
+ {id:7,name:"Phone Accessories",category:"Accessories",icon:"🔌",tag:""},
+ {id:8,name:"Computer Accessories",category:"Other",icon:"🖱️",tag:""}
+];
+const cart = new Map();
+let activeCategory = "All";
+let searchTerm = "";
+const grid = document.getElementById("productGrid");
+const money = value => value == null ? "Price on request" : "₦" + Number(value).toLocaleString("en-NG");
+function renderProducts(){
+ const list = products.filter(p => (activeCategory==="All" || p.category===activeCategory) && (p.name+" "+p.category).toLowerCase().includes(searchTerm));
+ grid.innerHTML = list.length ? list.map(p=>`<article class="product"><div class="product-art"><span>${p.tag?`<span class="tag">${p.tag}</span>`:""}</span>${p.icon}</div><div class="product-info"><small>${p.category}</small><h3>${p.name}</h3><div class="price">Price on request</div><div class="product-buttons"><button class="add" data-add="${p.id}">Add to cart</button><button class="ask" data-ask="${p.id}">Ask about item</button></div></div></article>`).join("") : '<p class="empty">No matching products. Try another search.</p>';
 }
-// Service boxes open their matching guide; learning cards and activity cards open details.
-document.querySelectorAll(".svc").forEach(function(card){card.addEventListener("click",function(ev){ev.preventDefault();var id=card.getAttribute("href").slice(1);var target=document.getElementById(id);if(target&&target.classList.contains("lesson")){lessonContent(target);}else{openContent(card.querySelector("h3").textContent,card.innerHTML);}});});
-document.querySelectorAll(".lesson").forEach(function(card){card.querySelector("summary").addEventListener("click",function(ev){ev.preventDefault();lessonContent(card);});});
-document.querySelectorAll(".feature").forEach(function(card){card.addEventListener("click",function(ev){var link=ev.target.closest("a[href^='#']");if(link){ev.preventDefault();var target=document.getElementById(link.getAttribute("href").slice(1));if(target&&target.classList.contains("lesson")){lessonContent(target);return;}}else{ev.preventDefault();}var title=card.querySelector("h3")?card.querySelector("h3").textContent:"KST Education";var clone=card.cloneNode(true);clone.querySelectorAll("a").forEach(function(a){a.remove();});openContent(title,clone.innerHTML);});});
-document.querySelectorAll(".activity-grid article").forEach(function(card){card.addEventListener("click",function(ev){if(ev.target.closest("a,button"))return;var title=card.querySelector("h3").textContent;openContent(title,card.innerHTML);});});
-contentPop.addEventListener("click",function(ev){if(ev.target===contentPop)closeContent();});
-document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&contentPop.classList.contains("show"))closeContent();if(ev.key==="Escape"&&document.getElementById("dashboardPop").classList.contains("show"))closeDashboard();});
+function updateCartCount(){document.getElementById("cartCount").textContent=[...cart.values()].reduce((n,x)=>n+x.qty,0)}
+function showToast(message){const t=document.getElementById("toast");t.textContent=message;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1900)}
+function addToCart(id){const p=products.find(x=>x.id===id);if(!p)return;const old=cart.get(id);cart.set(id,{...p,qty:old?old.qty+1:1});updateCartCount();renderCart();showToast(p.name+" added to cart")}
+function renderCart(){
+ const host=document.getElementById("cartItems"), checkout=document.getElementById("checkoutArea");
+ if(!cart.size){host.innerHTML='<div class="empty"><div style="font-size:2.6rem">🛒</div><b>Your cart is empty</b><p>Add products to start an order.</p></div>';checkout.innerHTML="";return}
+ host.innerHTML=[...cart.values()].map(p=>`<div class="cart-row"><div><b>${p.name}</b><small>${p.category} · Price to be confirmed</small><button data-remove="${p.id}" style="border:0;background:none;color:#c33;padding:8px 0 0;cursor:pointer">Remove</button></div><div class="qty"><button data-minus="${p.id}">−</button><b>${p.qty}</b><button data-plus="${p.id}">+</button></div></div>`).join("");
+ checkout.innerHTML=`<div class="cart-total"><span>Items</span><span>${[...cart.values()].reduce((n,p)=>n+p.qty,0)}</span></div><p class="cart-note">Prices, stock availability and delivery fees will be confirmed by KST before payment. This is an order enquiry, not an online payment.</p><form class="checkout-fields" id="orderForm"><label>Your name<input name="name" required placeholder="Full name"></label><label>Phone / WhatsApp number<input name="phone" required placeholder="+234..."></label><label>Delivery location<input name="location" required placeholder="City / State"></label><label>Additional note<textarea name="note" placeholder="Colour, model, preferred delivery, etc."></textarea></label><button class="primary full" type="submit">Send order request on WhatsApp</button></form>`;
+ document.getElementById("orderForm").addEventListener("submit",sendOrder);
+}
+function openCart(){document.getElementById("cartOverlay").classList.add("show");document.getElementById("cartOverlay").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";renderCart()}
+function closeCart(){document.getElementById("cartOverlay").classList.remove("show");document.getElementById("cartOverlay").setAttribute("aria-hidden","true");document.body.style.overflow=""}
+function sendOrder(e){
+ e.preventDefault();const f=new FormData(e.target);
+ const lines=[...cart.values()].map(p=>`- ${p.name} (${p.category}) x ${p.qty}`).join("\n");
+ const msg=`Hello KST-TECHNOLOGY, I would like to place an order enquiry:\n\n${lines}\n\nName: ${f.get("name")}\nPhone: ${f.get("phone")}\nDelivery location: ${f.get("location")}\nAdditional note: ${f.get("note")||"None"}\n\nPlease confirm availability, total price and delivery details.`;
+ window.open("https://wa.me/2347048724126?text="+encodeURIComponent(msg),"_blank");
+}
+document.addEventListener("click",e=>{
+ const add=e.target.closest("[data-add]");if(add)addToCart(Number(add.dataset.add));
+ const ask=e.target.closest("[data-ask]");if(ask){const p=products.find(x=>x.id===Number(ask.dataset.ask));window.open("https://wa.me/2347048724126?text="+encodeURIComponent(`Hello KST, please share the price and availability for: ${p.name}.`),"_blank")}
+ const plus=e.target.closest("[data-plus]");if(plus){const p=cart.get(Number(plus.dataset.plus));p.qty++;renderCart();updateCartCount()}
+ const minus=e.target.closest("[data-minus]");if(minus){const id=Number(minus.dataset.minus),p=cart.get(id);p.qty--;if(p.qty<=0)cart.delete(id);renderCart();updateCartCount()}
+ const remove=e.target.closest("[data-remove]");if(remove){cart.delete(Number(remove.dataset.remove));renderCart();updateCartCount()}
+ const filter=e.target.closest("[data-filter]");if(filter){activeCategory=filter.dataset.filter;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===filter));document.querySelectorAll(".category").forEach(x=>x.classList.toggle("active",x.dataset.category===activeCategory));renderProducts()}
+ const cat=e.target.closest("[data-category]");if(cat){activeCategory=cat.dataset.category;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x.dataset.filter===activeCategory));document.querySelectorAll(".category").forEach(x=>x.classList.toggle("active",x===cat));renderProducts();document.getElementById("shop").scrollIntoView({behavior:"smooth"})}
+});
+document.getElementById("cartOpen").addEventListener("click",openCart);
+document.getElementById("cartClose").addEventListener("click",closeCart);
+document.getElementById("cartOverlay").addEventListener("click",e=>{if(e.target.id==="cartOverlay")closeCart()});
+document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();searchTerm=document.getElementById("searchInput").value.trim().toLowerCase();renderProducts();document.getElementById("shop").scrollIntoView({behavior:"smooth"})});
+document.getElementById("searchInput").addEventListener("input",e=>{searchTerm=e.target.value.trim().toLowerCase();renderProducts()});
+document.getElementById("clearFilters").addEventListener("click",()=>{activeCategory="All";searchTerm="";document.getElementById("searchInput").value="";document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x.dataset.filter==="All"));document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));renderProducts()});
+document.getElementById("year").textContent=new Date().getFullYear();
+renderProducts();renderCart();
 </script>
 </body>
 </html>
